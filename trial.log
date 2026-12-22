@@ -1,0 +1,11 @@
+A | locked source 0 | reserve 1
+A | locked source 9 | reserve 8
+[[1,8],[8,16],[16,1]] | free 8 -> 16 -> 32
+A | locked source 17 | reserve 1
+A | locked source 24 | reserve 8
+B | locked source 0 | reserve 1
+B | locked source 9 | reserve 1
+[[1,16],[8,1],[16,8]] | free 8 -> 9
+B | locked source 17 | reserve 15
+B | locked source 24 | reserve 1
+Trials 144 | compressions 132 | decoded bytes compared 129105920 | mismatches 0

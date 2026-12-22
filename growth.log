@@ -1,0 +1,4 @@
+'Cracks.four_match' does not depend on any axioms
+'Cracks.fourA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.fourB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.ladder_match' depends on axioms: [propext, Classical.choice, Quot.sound]

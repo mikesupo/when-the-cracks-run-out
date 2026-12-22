@@ -1,0 +1,6 @@
+'Cracks.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.lock_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.wrong_lists' depends on axioms: [propext, Quot.sound]
+'Cracks.two_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.two_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.specific_lock' depends on axioms: [propext, Quot.sound]

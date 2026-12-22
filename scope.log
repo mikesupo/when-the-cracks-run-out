@@ -1,0 +1,2 @@
+'Cracks.bounded' depends on axioms: [propext, Quot.sound]
+'Cracks.main_result' depends on axioms: [propext, Classical.choice, Quot.sound]

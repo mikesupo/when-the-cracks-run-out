@@ -1,0 +1,7 @@
+D=16 pool A | intact then one lock per row | 1,1,1,1,1
+D=16 pool B | intact then one lock per row | 1,1,8,1,1
+D=100 pool A | intact then one lock per row | 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+D=100 pool B | intact then one lock per row | 1,1,66,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+127 four-job pairs, 50 general pairs | lock cases including intact 2470 | 0 mismatches
+50 general pairs | unique lock at T+1 in each pool realizes the exact reserve in all 100 pools
+Bytes per page 1024 | trials 184 | compression cycles 283 | bytes verified 13030400 | mismatches 0

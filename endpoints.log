@@ -1,0 +1,7 @@
+'Cracks.endpoint_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.endpoint_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.matched' does not depend on any axioms
+'Cracks.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.A_one_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.B_one_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
