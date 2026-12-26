@@ -1,122 +1,66 @@
-WHEN THE CRACKS RUN OUT  |  Verification 1.0  |  21 December 2026
-Michael S. Moniz  |  Solo Artificial Intelligence Laboratory
-Open preprint. ORCID https://orcid.org/0009-0002-7869-5183
+When the Cracks Run Out | Open preprint 1.1 | 26 December 2026
+Michael S. Moniz | Solo Artificial Intelligence Laboratory
 
-What to check first
+Manuscript.txt corresponds to the companion PDF, pages 1 through 15.
+The published version 1.0 remains at https://doi.org/10.5281/zenodo.25508179.
+That identifier belongs to the earlier version.
 
-Can the difference between the reserves exceed half of the common target
-if every aggregate measurement in the note matches? For p >= 1, take
-n = 4p, h = n+1. Pages 5 and 6 of the note give two pools with identical
-intact feasibility for all starting balances and targets. The one-lock
-reserve gap divided by the designated target is at least p/(p+1) and
-strictly less than one. Each pool has 12p+2 jobs, as follows by counting the
-rows. Both workspace and saving are positive and strictly below the
-target. Source sizes can be larger. The construction assumes zero drain.
+Reproducing the proofs and finite checks
+Run python verify.py with Lean 4.19.0 on PATH, or supply the path to the
+Lean 4.19.0 executable as the sole argument. Use Python 3.10 or later.
+Only the standard libraries are needed. The verifier builds 29 modules in
+a new temporary directory, audits 27 selected statements, runs five Python
+checks and requires seven deliberately incorrect files to fail. Two of
+the selected reports use no axioms. The other 25 use only a subset of
+propext, Classical.choice and Quot.sound. Replay11.txt records the local
+Windows run. The platform string may vary.
 
-The same separation holds after an observer learns the size of the one
-locked source. It has size 1+T in both pools, with no size ties at 1+T.
-For the 100-block example h=14, n=5 and T=85, giving 1 versus 66 blocks.
-The observer sees the three original lists and that size. The scheduler
-knows the actual surviving jobs when it chooses a schedule.
+The integrated draft reviewed by Claude contained 28 modules, 26 selected
+reports, four Python checks and six negative controls. Its Lean sources are
+unchanged here. Version 1.1 adds ClaudeControls11.lean, check11_claude.py and
+Neg07.lean from that review. The revised verifier runs all three.
+The manuscript incorporates editorial clarifications and references [12]
+and [13]. The mathematical claims of the reviewed draft remain unchanged.
 
-Reproduction
+Guide to the manuscript
+1-7   Original model, construction and interpretation. Cracks, Endpoints,
+      Review, Growth, Bounds, Limits, Scope, Alert and Methods are the nine
+      original modules. The compression experiments are described below.
+8     Fixed size, exact_six, jump100 and minimum7. Hundred checks the
+      100-block example. Seven treats the earlier 51-block example.
+      ClaudeControls11.range_needed tests the boundary using page 2.
+9-10  CutCount, Frame, Tails and FixedSize. See threshold and ceiling_fixed.
+11-12 Units, Weight, Edges, NoBig, Slice, SixBound and SharpSix.
+      six_bound is the universal inequality. exact_six adds attainment.
+13    Known and Three. known_bound is ordered. Exchange the pools to
+      obtain an absolute difference. sharp_known gives the family.
+14    FixedSize and TenShape. See attainable, Frame.shape and ten_shape.
+15    Evidence, contributions and linked references.
 
-Use Lean 4.19.0, Std only, and Node.js 24.22.3. No packages required.
-In a fresh extraction, first verify SHA256SUMS.txt. It lists all other
-files. For example, on Linux run sha256sum -c SHA256SUMS.txt.
-In PowerShell set $env:LEAN_PATH=(Get-Location).Path
-In a POSIX shell use export LEAN_PATH="$PWD"
-Then run these commands in order in the extracted directory.
+The first two fixed-size reviews supplied ClaudeControls, ClaudeControls02,
+Neg01 through Neg06, check_fsv_claude.py and check02_claude.py. Some
+section numbers refer to those notes. Step II on page 12 is formally proved.
+The sample in check02_claude.py did not encounter its H = 0 premise.
+The finite checks supplement the proofs. They do not establish priority.
 
-  lean -o Cracks.olean Cracks.lean
-  lean -o Endpoints.olean Endpoints.lean
-  lean -o Review.olean Review.lean
-  lean -o Growth.olean Growth.lean
-  lean -o Bounds.olean Bounds.lean
-  lean -o Limits.olean Limits.lean
-  lean -o Scope.olean Scope.lean
-  lean Alert.lean
-  lean Methods.lean
-  node compare.cjs
-  node trial.cjs
-  node check.cjs
-  node arena.cjs
-  node growth.cjs
+Original experiments
+Run these separately from the extracted directory. The five programs and
+their output match version 1.0, allowing for line endings. This replay used
+Node.js 24.22.3. No npm packages are needed.
+  node compare.cjs     compare.log
+  node trial.cjs       trial.log
+  node check.cjs       check.log
+  node arena.cjs       arena.log
+  node growth.cjs      growthcheck.log
+Each left-hand command prints to the terminal. The right-hand filename
+identifies the expected output. See compare.log for 4,805,031 decisions
+and growthcheck.log for the 184 synthetic trials. These experiments use
+known output sizes and bookkeeping outside the pool.
 
-Compare stdout with lean.log, endpoints.log, review.log, growth.log,
-bounds.log, limits.log, scope.log, alert.log, methods.log, compare.log,
-trial.log, check.log, arena.log and growthcheck.log, respectively.
-Ignore an initial UTF-8 byte order mark and line ending differences.
-
-Guide to the proofs
-
-  Cracks.lean       Reach, cut_iff, Remains, robust_iff, reserve.
-                    The scheduler may skip a job or stop at the target.
-                    The loss set is fixed before the schedule is chosen.
-  Endpoints.lean    endpoint_test, endpoint_invariance, three-job proofs.
-  Review.lean       Links between the two tests and the two-job result.
-                    specific_lock concerns the earlier 17-block example.
-  Growth.lean       Four jobs and matching lists for the growing family.
-                    Same means three permutations with multiplicities.
-  Bounds.lean       ladderA_iff and ladderB_iff for the exact thresholds.
-  Limits.lean       four_exact, ladder_exact, ceiling, example100.
-  Scope.lean        main_result includes the size bounds, intact agreement
-                    and the normalized inequality with integer products.
-  Alert.lean        same_alert certifies the two unique locked occurrences
-                    and exact feasibility thresholds after their removal.
-  Methods.lean      scaled and top_k. The latter assumes any permutation
-                    in nonincreasing credit order. It does not verify a
-                    particular sorting implementation.
-
-In the family proofs l denotes the manuscript's h, pt l i is u(i), and
-ladderA and ladderB store the triples in reverse index order. List order
-does not constrain a schedule. The supremum statement on paper follows
-from the quantified inequalities. There is no real-analysis dependency.
-
-Computational checks
-
-compare.cjs and check.cjs exercise the original finite grids. trial.cjs
-and arena.cjs include earlier examples and synthetic byte tests.
-growth.cjs computes least starts by conditioning on the last job of every
-subset, without calling the cut formula. It compares maximum thresholds
-and intact thresholds for 127 four-job pairs and 50 growing pairs.
-The 2,470 cases count the intact and each single-lock subproblem for
-each pool. It also checks that the unique 1+T lock achieves each stated
-threshold in the 50 growing pairs. It runs byte trials at D=16 and 100
-using synthetic run-length data, a bounded payload arena and known
-output sizes. Bookkeeping and verification run outside the arena.
-Lean verifies the discrete model. No production memory manager, GPU,
-live LLM workload, concurrency or Internet adoption process is modeled.
-
-Version history and credit
-
-Michael S. Moniz posed the research question. Neon read an early draft.
-Claude supplied the four-job construction in Review 01 of v0.3.
-ChatGPT assisted with the growing family, drafting, proofs and tests.
-Claude's Review 02 checked the v0.4 text and verification archive,
-including all nine Lean modules. Its report gives a successful Linux
-replay and no mathematical correction. It requested a static tomography
-citation. These are AI-assisted checks. No journal review is implied.
-
-The nine Lean files, five Node programs and fourteen logs are identical
-to the reviewed v0.4 files. Version 1.0 adds license files and updates the
-guide and manifest. Earlier version numbers in comments identify the
-origin of each module. Code and mathematical statements are unchanged.
-The v0.5 text clarifies the scope, count, boundary case, examples and
-prior work. The bibliography now cites static discrete tomography and
-integer line sums. It separates the known scheduling algorithms and
-matching-list constructions from the extremal reserve question.
-Priority is unresolved.
-
-The parameter count, equality case in the chosen lower bound and
-expository examples follow by arithmetic in the manuscript. The Lean
-claims are scoped to the discrete model and the statements named above.
-The reviewer correspondence and working notes are private and omitted.
-
-Release and reuse
-
-The paper and its plain text use CC BY-NC-SA 4.0.
+Reuse and integrity
+The paper and Manuscript.txt use CC BY-NC-SA 4.0.
 https://creativecommons.org/licenses/by-nc-sa/4.0/
-
-The verification files in this ZIP use the Apache License, Version 2.0.
-See LICENSE and NOTICE. Michael S. Moniz, 2026.
+The verification code and logs use Apache 2.0. See LICENSE and NOTICE.
+References to draft reviews in code comments give provenance. The private
+correspondence is excluded. This AI-assisted preprint has not undergone
+external peer review. SHA256SUMS.txt covers every other archive entry.

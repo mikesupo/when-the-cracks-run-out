@@ -1,0 +1,141 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building Cracks.lean
+'Cracks.rate_monotone' depends on axioms: [propext, Quot.sound]
+'Cracks.pair_exchange' depends on axioms: [propext, Quot.sound]
+'Cracks.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2, 5, 9, 12]
+'Cracks.cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.safe_withdrawal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Endpoints.lean
+'Cracks.endpoint_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.endpoint_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.matched' does not depend on any axioms
+'Cracks.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.A_one_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.B_one_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Review.lean
+'Cracks.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.lock_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.wrong_lists' depends on axioms: [propext, Quot.sound]
+'Cracks.two_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.two_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.specific_lock' depends on axioms: [propext, Quot.sound]
+Building Growth.lean
+'Cracks.four_match' does not depend on any axioms
+'Cracks.fourA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.fourB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.ladder_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Bounds.lean
+'Cracks.ladderA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.ladderB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Limits.lean
+'Cracks.four_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.ladder_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.ceiling' depends on axioms: [propext, Quot.sound]
+'Cracks.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.example100' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Scope.lean
+'Cracks.bounded' depends on axioms: [propext, Quot.sound]
+'Cracks.main_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Alert.lean
+'Cracks.same_alert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CutCount.lean
+Building Frame.lean
+Building Tails.lean
+Building FixedSize.lean
+Building Seven.lean
+Building Known.lean
+Building Three.lean
+Building Audit.lean
+'Cracks.Fixed.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.ceiling_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.seven_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.single_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.minimum7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.known_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.after_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.three_guarantee' depends on axioms: [propext, Quot.sound]
+'Cracks.Fixed.sharp_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ClaudeControls.lean
+'Cracks.Fixed.ClaudeControls.remains_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.ClaudeControls.one_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.ClaudeControls.seven_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.ClaudeControls.k_zero_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.ClaudeControls.known_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.ClaudeControls.order_of_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.ClaudeControls.half_approached' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Units.lean
+Building Weight.lean
+Building Edges.lean
+Building NoBig.lean
+Building Slice.lean
+Building SixBound.lean
+'Cracks.Fixed.six_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SharpSix.lean
+'Cracks.Fixed.exact_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TenShape.lean
+'Cracks.Fixed.ten_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Hundred.lean
+'Cracks.Fixed.jump100' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Methods.lean
+'Cracks.scaled' depends on axioms: [propext, Quot.sound]
+'Cracks.top_k' depends on axioms: [propext, Quot.sound]
+Building ClaudeControls02.lean
+'Cracks.Fixed.ClaudeControls02.seven_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.ClaudeControls02.even100_direct' does not depend on any axioms
+'Cracks.Fixed.ClaudeControls02.small_even_odd_direct' does not depend on any axioms
+'Cracks.Fixed.ClaudeControls02.tiny_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cracks.Fixed.ClaudeControls02.odd_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ClaudeControls11.lean
+'Cracks.Fixed.ClaudeControls11.range_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean clean build passed. Twenty-seven selected axiom reports checked.
+A intact then losses by ascending size [1, 15, 14, 1, 1, 1, 1, 13] worst 15
+B intact then losses by ascending size [1, 1, 1, 41, 1, 1, 1, 1] worst 41
+All-order trials for seven objects, including starts 0 through 51: 1048320
+D=100 specified 100-block lock 1 98 robust 97 98
+Three-object family checked for every D from 4 through 200
+Ladder arithmetic checked for k from 1 through 100
+Grid D=3..6, N=1..6, all positive s,g below D
+Pools 816105 shared signatures 65767 shared unique-size comparisons 195010
+All finite checks passed.
+S3 seven jobs D=51: tables [1, 15, 14, 1, 1, 1, 1, 13] [1, 1, 1, 41, 1, 1, 1, 1] robust 15 vs 41, gap 26 > 25.5; worst specified lock 44 gives 40 (control: max of differences != difference of maxima)
+Family u>=2 (h=2u-2, D=7u-5): R(A)=1+h, R(B)=3h-1, gap 4u-6; first strict case u=8 is the D=51 witness; ratio -> 4/7
+Proof quantities on the witness: x=43, z=2, w=8, M=16, b=(1,43); groups I/II/III = 3/3/1 (the m = k+2 case, where the proof gives 4k+3 = 7)
+Theorem C family D=4..300: specified lock 1 vs D-2, robust max(2,D-3) vs D-2; D=100 gives 1/98 and 97/98
+Arithmetic: floor((N-1)/3) = ceil(N/3)-1 for 4<=N<=10000; table rows; ladder identity k<=2000; n=2k never clears k/(k+1)
+Half approached: N = 3..6 jobs in range, D = 2m+1, robust m vs 2m-1, gap/D = (m-1)/(2m+1) -> 1/2 (m = 2..60); so the k=1 ceiling is the exact supremum for 3 <= N <= 6
+Grid D=3..6, N=1..6 (full-credit formula): 816105 pools, 65767 shared signatures, 195010 unique-size comparisons; robust 2G<=D and specified gap<=max(0,D-3) everywhere
+  best robust G/D by N: {3: (1, 5), 4: (1, 5), 5: (1, 5), 6: (1, 5)}
+  cases with 2G = D exactly: {}
+  specified-lock maximum by (D,N): {(4, 3): 1, (4, 4): 1, (4, 5): 1, (4, 6): 1, (5, 3): 2, (5, 4): 2, (5, 5): 2, (5, 6): 2, (6, 3): 3, (6, 4): 3, (6, 5): 3, (6, 6): 3}
+All Claude checks passed.
+D=100 N= 3 robust reserves 50 98 gap 48
+D=100 N= 4 robust reserves 50 98 gap 48
+D=100 N= 5 robust reserves 50 98 gap 48
+D=100 N= 6 robust reserves 50 98 gap 48
+Exact family checks passed for 604 pairs.
+A. attainment, exact subset search: 816 pairs (D = 3..200, 255, 256, 999, 1000, 4095, 4096; N = 3..6); D=100 N=6 reserves 50 98 gap 48; D=3,4 pools coincide
+B. D=100 seven-job pair = O3 member u=15; exact reserves 29 83, gap 54 > 48
+C. Section 3 quantities rechecked on 361 pairs with D <= 2G+2 (98 seeds: O3 u=5..40, D=51 witness, ladders; 263 with one or two common jobs added), 363 frames (every maximizing level and pivot), 58 distinct (m,c,L,H) shapes; Step II premise H = 0 in 0 frames, Step III premise (m = 3 or c = 2) in 82: basic inequalities, Steps I-III and N >= 7 hold in every frame
+D. randomized search, N = 3..6, D = 5..60: 29466 matching pairs of different pools, none above floor((D-3)/2); 2945 attain it with G > 0; best (G, D) by N {3: (28, 59), 4: (28, 59), 5: (28, 59), 6: (28, 59)}
+All Claude Review 02 checks passed.
+p1, p7: 17 jobs, D=100, intact 1 and 1, one lock 1 and 66, unique 86-block lock 1 and 66
+p6: n=4p, h=4p+1 gives gap 16p^2 >= p/(p+1) of target 16p^2+12p+4 (p <= 1000), equality only at p=1 (32, 16)
+p8: seven jobs, sources 30..142, R(A)=29 (losing the first job), R(B)=83 (losing the first job), G=54
+p8, p12: attaining pairs for D=3..60, 100, 101 and N=3..6 give D-1-p and D-2, gap floor((D-3)/2); D=100 gives 50 and 98; D=3, 4 coincide
+p2 vs p8: four jobs at D=2m (m=2..50) have reserves 1 and m; gap m-1 = floor((D-3)/2)+1, so Theorem 3 needs 1 <= s, g < D (D=100: 49 > 48)
+p10: k = floor((N-1)/3) satisfies N <= 3k+3 and k/(k+1) = 1 - 1/ceil(N/3) for N = 4..3000
+p13: three jobs, D=4..120: unique size D locked gives 1 and D-2; robust max(2,D-3) and D-2 (D=100: 1/98/97 and 97/98/1)
+p14: (k+1)n(h-1) - k((n+2)h+2) = 1 for k <= 2000; table rows 7/7, 10/17, 31/59, 301/599
+All Claude v1.1 manuscript checks passed.
+Neg01 rejected as expected.
+Neg02 rejected as expected.
+Neg03 rejected as expected.
+Neg04 rejected as expected.
+Neg05 rejected as expected.
+Neg06 rejected as expected.
+Neg07 rejected as expected.

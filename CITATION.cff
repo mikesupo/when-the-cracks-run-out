@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the versioned preprint on Zenodo."
+message: "Please cite the versioned preprint."
 title: "When the Cracks Run Out: The Cost of One Unavailable Operation"
 type: software
 authors:
@@ -7,8 +7,8 @@ authors:
     given-names: Michael S.
     affiliation: Solo Artificial Intelligence Laboratory
     orcid: "https://orcid.org/0009-0002-7869-5183"
-version: "1.0"
-date-released: 2026-12-21
+version: "1.1"
+date-released: 2026-12-26
 repository-code: "https://github.com/mikesupo/when-the-cracks-run-out"
 license: Apache-2.0
 preferred-citation:
@@ -18,8 +18,8 @@ preferred-citation:
     - family-names: Moniz
       given-names: Michael S.
       orcid: "https://orcid.org/0009-0002-7869-5183"
-  doi: "10.5281/zenodo.25508179"
+  url: "https://github.com/mikesupo/when-the-cracks-run-out/releases/tag/v1.1"
   year: 2026
-  version: "1.0"
+  version: "1.1"
   publisher:
-    name: Zenodo
+    name: Solo Artificial Intelligence Laboratory

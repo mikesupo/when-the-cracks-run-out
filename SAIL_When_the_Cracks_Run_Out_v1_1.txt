@@ -1,0 +1,419 @@
+01    /    THE RESULT
+
+When the Cracks Run Out
+
+The cost of one unavailable operation
+
+Michael S. Moniz | S.A.I.L. | 26 December 2026 | Open preprint 1.1 | CC BY-NC-SA 4.0
+
+Two memory pools can reach exactly the same targets from every starting balance when all operations are available. To guarantee 100 free blocks with at most one operation unavailable, one pool needs a single block to start. The other needs 66.
+
+Minimum starting reserve for a target of 100 blocks
+
+Both pools, intact | 1 block
+
+A, up to one lock | 1 block
+
+B, up to one lock | 66 blocks
+
+Each pool has 17 objects. Sort their original sizes, the workspaces needed to compress them and the savings after compression. The three lists match across pools. They hide which workspace and saving belong together. Locking the only 86-block source in each pool produces the full 65-block gap.
+
+Theorem 1   /   The gap can approach the entire target
+
+For each integer p >= 1, there are two pools with matching lists, identical intact behavior and a target D > 0. With at most one lock, A needs one block and the difference in reserves satisfies
+
+p / (p + 1)  <=  (reserve B - reserve A) / D  <  1.
+
+Every workspace and saving is a positive integer below D. Each pool in this construction has 12p + 2 jobs. Pages 5-6 give the proof. No reserve can exceed D because the scheduler may stop as soon as D blocks are free.
+
+Each pool runs one job at a time without background demand. The scheduler sees the survivors before choosing the order. An observer who knows the three lists and the locked source size still cannot infer the reserve (page 7).
+
+02    /    THE SMALL CASES
+
+Three objects and a fourth
+
+Write (s, g) for a job that needs s free blocks and adds g when it finishes. There is no background demand on this page. A compression writes its output before freeing its source of size s + g. A locked source stays in memory. Each job may run once.
+
+Three objects   /   A ratio approaching two
+
+For m >= 2, the target is 2m + 1. Read each row as one job per pool. Both pools have the same workspace and saving lists. Both source lists sort to m + 1, 2m + 1 and 3m.
+
+Workspace | A saves | B saves
+1 | m | 2m
+m | 2m | 1
+2m | 1 | m
+
+Intact, either pool can start with one block. For A, losing the first row forces at least m. Starting with m, the middle row alone suffices if available. Otherwise use first and last. In B, losing the first row leaves a gain of one before the last row needs 2m. This forces 2m - 1 blocks and that many suffice. With the first row available, B needs only one.
+
+A = m       B = 2m - 1       B / A = 2 - 1/m
+
+Two objects cannot separate these three lists. For distinct workspaces and distinct savings, pairing the smaller values gives a strictly smaller minimum source size. Ties give the same jobs up to order.
+
+Four objects   /   An unbounded ratio
+
+Claude's v0.3 review adds the job (1, m - 1) to each pool and sets D = 2m. In A, one block suffices. If the middle row is available, either the new job or the first row unlocks it. If the middle row is locked, those two jobs together reach 2m.
+
+In B, lock the first row. Before reaching 2m the remaining accessible jobs can add at most m in total. Starting at m, the new job and the middle row supply exactly m. With the first row available, one block suffices. The guaranteed reserves are 1 and m, so their ratio is m.
+
+03    /    INTACT RECOVERY
+
+Which two lists suffice?
+
+All amounts are nonnegative integers. A job uses workspace s and saves g blocks, with b blocks of competing demand during the operation. From F free blocks it can run if F >= s + b. It leaves F + g - b. Jobs are independent, optional and sequential. Success means reaching at least D free blocks.
+
+Theorem 2   /   A test using only the two endpoint lists
+
+A job starts at or above a = s + b. Set e = a + max(0, g - b). A job with g <= b has e = a and contributes nothing. With no drain, a and e are the workspace and source size. Let S and E list the starts and ends. Write H(x, L) for the sum of max(0, x - v) over entries v in L.
+
+A schedule reaching D exists exactly when all these inequalities hold.
+
+x + H(x, E) <= F + H(x, S)    at every integer 0 <= x <= D.
+
+Proof
+
+The length of [a, e] below x equals max(0, x - a) minus max(0, x - e). Summing those lengths separates the lists. Cap the observed balance at x. Each job's increase in this capped balance is at most its length below x. To reach x from below, these increases must cover x - F. For F >= x the inequality is automatic.
+
+Conversely, if F < D, take x = F + 1. Some job has positive length below x, so it can run now. Its gain covers its contribution at every level. Remove that job and repeat. The inequalities persist and the list shortens until the target is reached.
+
+Connection to the relocation problem
+
+The job demands a = s + b and returns r = s + g in relocation terminology [2, 3]. Thus e = max(a, r). The full-credit test on page 4 uses the single-resource ordering principle of the Banker's algorithm [1], with an optional stopping target.
+
+Workspace and saving lists alone can fail even without locks. From one free block, jobs (1, 1) and (3, 2) stall at two. Re-pairing them as (1, 2) and (3, 1) reaches three. The source sizes differ.
+
+04    /    GUARANTEES
+
+What one lock changes
+
+Choose a starting balance before learning which jobs are missing. At most k jobs can be unavailable. The scheduler observes the surviving list and may use a different sequence for each list. A lock has no other effect on the balance.
+
+The exact reserve for up to k losses
+
+The cap on page 3 lets us separate starts and ends. For any fixed surviving list, we can instead credit each job with its full positive gain if it starts below the level in question. These credits bound the increase through the first crossing. At x = F + 1 the sufficiency argument on page 3 still applies. The two tests agree over all levels, even though their individual terms can differ.
+
+Credit at x = max(0, g - b) if s + b < x, and 0 otherwise.
+
+Let L(x, k) be the sum remaining after deleting the k largest credits at x, deleting all if there are fewer than k. The guarantee must hold for every loss set and every level. At any fixed level, the indicated deletions minimize the sum. The exact reserve is therefore
+
+R(D, k) = max over 0 <= x <= D of max(0, x - L(x, k)).
+
+For jobs (0, 1) and (5, 10) with zero drain, the first has the larger credit at x = 3 and the second at x = 6. Each schedule faces a fixed loss. At target six, either loss requires five blocks. At target three, losing the larger saving leaves a reserve of two, while losing (0, 1) forces three.
+
+Why absolute gaps alone say little
+
+Multiply every s, g, b and D by a positive integer t. At a level x strictly above t(y - 1) and at most ty, the scaled start is below x exactly when the original start a is below y. Each credit scales by t. The largest deficit in that band occurs at ty. Taking the maximum over bands multiplies the reserve by t.
+
+Scaling any separated pair makes its additive gap arbitrarily large. For positive reserves and targets, both the ratio and the gap as a share of the target stay fixed. The constructions on pages 2 and 5 change these quantities.
+
+05    /    CONSTRUCTION
+
+How to match all three lists
+
+Fix integers n >= 1 and h >= 1. Write u(i) = 1 + ih, set T = u(n + 1) and take D = T + h + 1. There is no background demand. The first two jobs occur once each. Include the final three rows once for each i from 1 through n. A pool has 3n + 2 jobs.
+
+Job | Workspace in both | Saving in A | Saving in B
+Helper | 1 | h | h
+First | 1 | h + 1 | T
+Step i | u(i) | h + 1 | 1
+At T, copy i | T | u(i + 1) | h + 1
+At T + h, copy i | T + h | 1 | u(i)
+
+Each row stands for a distinct operation, even if two rows have the same entries. Every workspace and saving lies between 1 and D - 1. In particular, jobs at T + h need one block less than the target.
+
+The three measurements
+
+Workspaces agree row by row. For savings, set aside the helper. Both sides include n copies of 1 and n copies of h + 1. In A the remaining entries are h + 1 and u(2) through u(n + 1). In B they are u(1) through u(n) and T. These agree because u(1) = h + 1 and T = u(n + 1).
+
+For source size, add workspace and saving within each row. The first job and all steps give the list 1 + u(1) through 1 + u(n + 1) in either pool. In each remaining pair of rows, the two source sizes simply exchange places. The identity is
+
+T + u(i + 1) = T + h + u(i).
+
+The helper is identical in both pools. This proves equality of all three sorted lists. By Theorem 2, intact feasibility agrees for every target and starting balance. We now fix the target D above to compare their guarantees against one lock.
+
+06    /    PROOF OF THEOREM 1
+
+The exact cost of the missing job
+
+Reserve A = 1       Reserve B = 1 + n(h - 1)
+
+Pool A
+
+Starting at one, run the helper, the first job and then the steps in increasing order, skipping any lock. Before step i, at least i of the i + 1 preceding jobs are available. Each adds at least h. The balance therefore reaches u(i) in time to run that step if available.
+
+If a lock hits this sequence, at least n + 1 jobs still run, reaching T. Every job at T is available and any one adds at least h + 1, enough to finish. If the lock hits elsewhere, all early jobs run and already reach D. Zero starts nothing.
+
+Pool B
+
+If the first job is available, it adds T from a start of one. Either the helper supplies h more or, if it is locked, a job at T supplies h + 1. Now lock the first job. Below T the only possible gains are h from the helper and one per step. Thus F must be at least T - h - n.
+
+That amount suffices. Run the helper, then every step. Before step i the balance is T - n + i - 1, which is at least u(i) because the difference is (n + 1 - i)(h - 1). The steps reach T exactly. One job at T brings the balance to D.
+
+The sharp limiting share
+
+Set n = 4p and h = 4p + 1. The gap is n(h - 1) = 16p^2 and the target is 16p^2 + 12p + 4. For p >= 1, we have p(12p + 4) <= 16p^2, so the gap is at least p/(p + 1) of the target. Equality holds only at p = 1, with target 32 and gap 16. The lower bound approaches one as p grows.
+
+Every reserve is at most D, since starting at D suffices. With positive workspaces and D > 0, each reserve is at least one. Over pairs with these conditions and three matching lists, the supremum of the one-lock gap divided by D is one. No finite pair attains it.
+
+07    /    SYSTEMS INTERPRETATION
+
+The decision a dashboard cannot make
+
+For the opening example take n = 5 and h = 14. Then T = 85 and D = 100. A controller sees the same three original histograms in both pools. It learns that the only 86-block source is locked. One block is free. Can it promise to reach 100?
+
+The same alert, two different decisions
+
+In A the lock hits step 5, with workspace 71 and saving 15. The helper, the first job and steps 1-4 reach 90. A job at 85 can finish. In B the first job is locked, with workspace 1 and saving 85. Only 19 can be gained below 85, with 14 from the helper and one from each of five steps.
+
+From 65, B reaches at most 84. From 66, the helper and five steps reach 85, then a gain of 15 reaches 100. A controller can decide by keeping per-object endpoints or rebuilding the lists after a lock.
+
+For every n and h on page 5, only step n in A and the first job in B have source size T + 1. All jobs at T or above have larger sources. This lock alone realizes both thresholds on page 6.
+
+Timing in a separate three-job example
+
+Use pairs (s, g) of (2, 3), (4, 4) and (7, 6) with target twelve. Each takes one tick. The table gives the minimum starting reserve in blocks.
+
+Drain per tick | No locks | Up to 1 | Up to 2 | Up to 3
+0 | 2 | 5 | 9 | 12
+1 | 3 | 7 | 10 | 12
+2 | 6 | 9 | 11 | 12
+3 | 9 | 11 | 12 | 12
+4 | 11 | 12 | 12 | 12
+5 | 12 | 12 | 12 | 12
+
+With eight free blocks, at most one lock and a steady drain of one block per tick, the reserve is seven. Waiting one tick is safe. Waiting two loses the guarantee.
+
+The controller is hypothetical. PagedAttention [4] and vLLM's cache metrics [5] motivate the question. No live GPU, eviction policy, concurrent allocator or agent population was tested. The results concern a single sequential pool.
+
+08    /    FIXED POOL SIZE
+
+What changes at seven objects?
+
+At a target of 100 blocks, the largest possible difference in one-lock guarantees is 48 blocks with three, four, five or six objects per pool. Seven objects allow a difference of at least 54. The comparison holds the target fixed and allows each pool to choose its own worst loss.
+
+The assumptions for the fixed-size results
+
+There is no drain. Each job has an integer workspace s and an integer gain g with 1 ≤ s, g < D. Its source size e = s + g may exceed D. Each job may run once. The scheduler runs one job at a time and may skip jobs. Matching pools have the same three sorted lists of s, g and e, with repetitions. The four-job example on page 2 allows both a workspace and a gain equal to D. At D = 2m its gap m − 1 exceeds ⌊(D − 3)/2⌋ by one. Theorem 3 would fail if both upper bounds allowed equality.
+
+Write F(P) for the minimum starting balance of an intact pool. Let R(P) be the maximum of F over P and all lists obtained by removing one job from P. The scheduler sees the survivors. The robust gap is G = |R(B) − R(A)|. The specified-lock gap on page 13 instead compares F after removing the same unique source size from both pools.
+
+Theorem 3   /   The exact gap through six objects
+
+For each D ≥ 3 and each N from three through six, the maximum G is ⌊(D − 3)/2⌋. With one or two jobs the gap is zero. Seven is the minimum count that can exceed half the target. Pages 11–12 prove the upper bound and give matching examples.
+
+Workspace | 1 | 29 | 57 | 85 | 99 | 99 | 85
+
+A saves | 29 | 29 | 85 | 1 | 1 | 15 | 43
+
+B saves | 85 | 1 | 1 | 15 | 43 | 29 | 29
+
+Both source lists sort to 30, 58, 86, 100, 114, 128, 142. In A, losing the first job forces a start of 29. From 29, either of the first two opens the third. If the third is missing, the first two reach 87 and the last finishes. In B losing the first job leaves only two one-block gains below 85, forcing 83. From 83 these gains open the fourth job. With the first job present, one block opens it and at least one job at 85 survives.
+
+R(A) = 29      R(B) = 83      G = 54      D = 100
+
+The example gives a lower bound for seven. The maximum at seven remains open.
+
+09    /    COUNTING OBJECTS
+
+How large must the pool be?
+
+Theorem 4   /   A necessary count
+
+For an integer k ≥ 1, a robust gap strictly above k/(k + 1) of the target requires at least 3k + 4 jobs per pool. Here k indexes a fraction. Only one job can be unavailable. In this proof b labels a job. All drain terms from page 3 are zero.
+
+Choose the critical level
+
+Order the pools so R(A) = r and R(B) = r + G, with G > 0. Put Q = D − G. By page 4, choose a maximizing level x for B and a job b with the largest full credit there. Any choice among ties works. Write z for the other full credits combined, w = D − x, C for the common intact capped total at x, and M = r + C − x. A job’s capped credit at x is its length below x on page 3, min(g, max(0, x − s)). By Theorem 2, matching pools have the same capped total at every level.
+
+x = r + G + z       Q = r + z + w       y = x − M
+
+Every capped A credit is at most M, since r must still pass the test of Theorem 2 after that job is removed. In B the surviving capped total is at most z. Thus b has capped credit at least G + M. In particular its gain is at least G + M, its workspace is at most r + z − M, and 0 ≤ M < r + z ≤ Q.
+
+Call a job early if s < x and late otherwise. Every A job with s < y has g ≤ M and e < x, since x − s > M. Any A job with g > M therefore starts at or above y. Let m count early jobs and c count jobs with s < y. Both counts agree across pools. Among late B jobs let L count gains ≤ M and H count gains > M. Then N = m + L + H.
+
+Two counts from the lower levels
+
+Assume G > kQ, equivalent to the strict gap hypothesis. At x, even after deleting one early A job, the remaining capped credits must cover x − r = G + z > kM. Hence m ≥ k + 2. At y the corresponding inequality y − r > (k − 1)M forces c ≥ k + 1.
+
+Suppose L ≤ k. If a small late B gain exists, delete one copy of that gain in A. Only gains at most M can help A reach y from below. The sum of all such remaining gains is at most z + (k − 1)M, since b exceeds M. If L = 0 use A intact and the upper bound z. Neither sum reaches y − r = G + z − M. Thus L ≥ k + 1.
+
+10    /    PROOF OF THEOREM 4
+
+Counting the large gains
+
+The endpoints force H ≥ k
+
+For i = k, k − 1, …, 1, an A gain above M + iQ has endpoint above x + iQ. In B that endpoint cannot belong to b, whose workspace is at most r + z − M and whose gain is below D. Thus its endpoint is at most x + Q. No other early B job can supply it either, since its gain is at most z ≤ Q. At a late B job the endpoint forces
+
+g > iQ − w ≥ M + (i − 1)Q.
+
+Let J(i) count jobs other than b in B with gain above M + iQ. The omitted b also clears that threshold. Matching gains and endpoints gives at least J(i) + 1 late jobs above M + (i − 1)Q. For i ≥ 2 this gives J(i − 1) ≥ J(i) + 1. At i = 1 count the late jobs directly to obtain H ≥ J(1) + 1 ≥ k.
+
+Why the minimum early count costs more
+
+Together the counts give 3k + 3. We need one more only when m = k + 2. Put t = z + w. Keep any early A job and omit another. The other k credits are at most M each. The kept job has
+
+g ≥ x − r − kM = G + z − kM > z + k(Q − M) ≥ t.
+
+In particular the c ≥ k + 1 jobs starting below y have gains in (t, M] and endpoints below x. Those gains must be late in B, since b exceeds M and every other early B gain is at most z.
+
+In either pool the count of jobs with g > z and e ≤ D + z equals the number with g > z minus the number with e > D + z, since s < D. This count is shared, and A has at least c. In B at most one is early. At least k late jobs therefore have gains in (z, t], separate from the first group. Thus L ≥ 2k + 1 and this case needs at least 4k + 3 jobs. This proves Theorem 4.
+
+A ceiling for every fixed count
+
+For N ≥ 4 take k = ⌊(N − 1)/3⌋. Theorem 4 gives G/D ≤ 1 − 1/⌈N/3⌉. For N ≤ 3 take k = 1 in Theorem 4. No fixed count can push the robust gap arbitrarily close to the entire target.
+
+11    /    PROOF OF THEOREM 3
+
+The integer bound
+
+Retain the notation on page 9. Assume G > 0 and D ≤ 2G + 2. We will show N ≥ 7. We use the positivity of every workspace and gain to improve the half-target bound.
+
+The available margin
+
+We have x < D. At x = D all jobs would contribute their full gain. Deleting an A copy of the gain of b would leave the same total z, contradicting r + z < x. Thus w ≥ 1. Also r ≥ 1. The m − 1 early survivors in B supply at least m − 1 blocks, so z ≥ m − 1. A must have at least two early jobs because x > r. After one is removed, the capped test at x gives (m − 1)M ≥ G + z > z. Thus M ≥ 2.
+
+G ≥ r + z + w − 2 ≥ M + w − 1
+
+Hence G ≥ M and G + z > M. This forces m ≥ 3, z ≥ 2 and each early B survivor has gain at most z − 1. In A, y − r = G + z − M ≥ z + w − 1 > 0 forces c ≥ 2.
+
+I   /   At least two small late gains
+
+Let V be the largest A gain among the c jobs below y. Removing one maximum leaves the other c − 1 jobs responsible for reaching y. Give each gain g ≤ V weight g − 1 and all larger gains zero weight. The total depends only on the shared gain list. In A it is at least y − r + V − c.
+
+In B the omitted job has weight zero. The early survivors contribute at most z − (m − 1), every small late job at most V − 1 and the others zero. Comparing the totals gives
+
+G + z − M + V − c ≤ z − (m − 1) + L(V − 1).
+
+If L ≤ 1, or if V = 1 so the final term vanishes, this forces G + m ≤ M + c. As G ≥ M and m ≥ c, both are equal. But G = M implies w = 1 and r + z = M + 1. Then x = 2M + 1 and the endpoint of b is at least x. B has at least N − m + 1 endpoints at or above x. In A all c = m early jobs end below x. Matched endpoints exclude equality, so L ≥ 2.
+
+12    /    PROOF OF THEOREM 3
+
+Two disjoint groups
+
+II   /   If H = 0 then c ≤ m − 2
+
+Every B endpoint is at most x + G. For b the bound is r + z − M + D − 1 ≤ x + G + 1 − M < x + G. Other early endpoints are smaller than x + G since z ≤ G. When H = 0, late ones are at most D − 1 + M ≤ x + G.
+
+In A a copy of the gain of b starts at or above y, so it ends at or above y + G + M = x + G. It must start at y and have gain G + M. Only a late B job can end at x + G, forcing D − 1 + M = x + G. With D ≤ 2G + 2 this gives r + z = M + 1, so b starts at one and ends at x. The A job ending at x is a second early job starting at or above y. It is distinct from the first, which ends at x + G. Hence c ≤ m − 2.
+
+III   /   If m = 3 or c = 2 then L ≥ 2c − 1
+
+Put T = z + w − 1. Each of the c jobs in A below y has gain at least T. For c = 2 omit the other job at cut y. For m = 3 omit another early job at x and allow at most M for the third. In both cases the gain is at least G + z − M ≥ T. These c gains in [T, M] must be late in B.
+
+Count jobs with g ≥ z and e ≤ D + z − 2. Subtract the number with e > D + z − 2 from the number with g ≥ z, since s ≤ D − 1. This count is shared. At least c qualify in A. In B at most one is early. The other c − 1 or more have gains in [z, T − 1], a disjoint second group. Under the premise of Step III, w = 1 is impossible. No late job would qualify, forcing c ≤ 1.
+
+Conclusion and attainment
+
+Suppose N ≤ 6. Since L ≥ 2, m ≤ 4. If m = 4 then H = 0 and L = 2. Step II gives c = 2, so III gives L ≥ 3, contradicting L = 2. If m = 3 then II excludes H = 0, and III gives L ≥ 3, forcing N ≥ 7. Hence D ≥ 2G + 3 for any positive gap through six jobs.
+
+For equality put p = ⌊(D − 1)/2⌋. Use workspaces (1, p, D − 1), gains (p, D − 1, 1) in A and (D − 1, 1, p) in B. The three source sizes are p + 1, D and p + D − 1 on both sides. Add N − 3 copies of (D − 1, 1) to both. Losing the middle job in A forces D − 1 − p ≥ p, which suffices using the middle job if available, otherwise first and last. In B losing the first forces D − 2, which suffices using the last two. Padding cannot help before D − 1. The gap is p − 1 = ⌊(D − 3)/2⌋. At D = 3 and 4 the two pools coincide up to order.
+
+13    /    A SPECIFIED LOCK
+
+One alert, two different reserves
+
+Theorem 5   /   A sharp bound for one identified source
+
+Let e occur exactly once as a source size in each matching pool. The difference between the minimum starting balances after locking that size is at most max(0, D − 3). Three objects attain D − 3 for every D ≥ 4. In this family the robust gap is at most one block.
+
+Why two distinct workspaces survive
+
+Call the locked jobs i in A and j in B. If their workspaces agree, their gains do too. The surviving workspace and endpoint lists match, so Theorem 2 gives equal reserves.
+
+Otherwise both workspaces and gains differ. The survivors in B include a job with the workspace of i and a job with the gain of i. The latter must have a different workspace, or it would be another source of size e. Two distinct workspaces below D remain. With D − 2 blocks we can start the smaller, gain at least one and run the larger to reach D. By symmetry both reserves lie between 1 and D − 2. This proves the bound and the need for three jobs.
+
+A family that attains the bound
+
+Workspace | A saves | B saves | A source | B source
+
+1 | 2 | D − 1 | 3 | D
+
+2 | D − 1 | 1 | D + 1 | 3
+
+D − 1 | 1 | 2 | D | D + 1
+
+Lock size D. In A this removes the last row, so from one block the first two jobs suffice. In B it removes the first. A gain of only one is available before D − 1, forcing a start of D − 2, which suffices.
+
+For the robust guarantee, A needs two if the first job is lost and at least D − 3 if the second is lost. From max(2, D − 3), run the second job if available, otherwise the first and last. In B the first job alone suffices from one whenever present.
+
+Target of 100 blocks | A needs | B needs | Gap
+
+Unique size 100 locked | 1 | 98 | 97
+
+Guarantee against any one lock | 97 | 98 | 1
+
+The robust gap compares two maxima taken separately. The specified-lock gap compares one particular loss in each pool.
+
+14    /    BOUNDS AND PRIOR WORK
+
+How many objects suffice?
+
+Let N(k) be the fewest jobs per pool for which some target admits G/D > k/(k + 1). Theorem 4 gives the lower bound. For sufficiency use the construction on pages 5–6 with n = 2k + 1 and h = (k + 1)n + 2k + 1. Its gap is n(h − 1) and its target is (n + 2)h + 2. It clears the strict threshold by a single unit after cross multiplication.
+
+(k + 1)n(h − 1) − k((n + 2)h + 2) = 1
+
+Thus 3k + 4 ≤ N(k) ≤ 6k + 5. The seven-job example on page 8 improves the sufficient count at k = 1.
+
+Gap strictly above | Necessary | Known sufficient
+
+1/2 | 7 | 7
+
+2/3 | 10 | 17
+
+9/10 | 31 | 59
+
+99/100 | 301 | 599
+
+Open counts
+
+For k = 2 a ten-job example would require m = 5, L = 3 and H = 2. Indeed m ≥ 4, L ≥ 3 and H ≥ 2 by the general counts. The special case m = k + 2 requires 4k + 3 = 11 jobs, so m ≥ 5. The three lower bounds now sum to ten. Existence remains open, as does the exact maximum for seven jobs.
+
+What the three measurements leave unknown
+
+Dijkstra [1] gives a safety test. Kaplan and Amir [2] study relocation feasibility. Lin [3] asks which single omission minimizes the initial resources needed to complete all remaining jobs. Our comparison maximizes over losses within each pool, allows stopping at a target and compares the answers across matched pools. At one level, deleting the largest credits gives the integer-budget protection rule of Bertsimas and Sim [6].
+
+The lists count points on lines of constant s, g and s + g [7, 8]. The two-job uniqueness argument on page 2 is a special case of Rényi–Heppes [11–13]. For an empirical distribution on at most two distinct points, the three projections determine the distribution. The three-job example is a switching component [9]. Sampling uniformly matches both marginals and the law of their sum [10]. These facts explain the matching condition. Priority for the reserve bounds remains open.
+
+15    /    VERIFICATION AND SOURCES
+
+Evidence and credit
+
+Formal and computational checks
+
+The nine original Lean modules verify Theorems 1 and 2, the three- and four-job thresholds, scaling, deletion of the k largest credits, size bounds and the lock of size T + 1. The full build with Lean 4.19.0 and Std compiles 29 modules, audits 27 statements and rejects seven false claims. SixBound and SharpSix prove the exact maximum. Seven proves minimum7 and checks an earlier example at D = 51 (15 versus 41). Hundred checks page 8. Known and Three treat a specified lock. FixedSize and TenShape give the general count and its ten-job consequence.
+
+Direct search matched 4,805,031 decisions on 39,711 multisets of up to three jobs. With four jobs (m = 8) and 17 jobs, 184 synthetic trials checked 13,030,400 decoded bytes across 283 compressions with 1 KiB blocks, known output sizes and external bookkeeping. Further checks covered 816,105 pools and 1,048,320 order, loss and balance trials. Overlapping checks of attainment used 604 pairs by ordered prefixes and 816 by subset search.
+
+Contributions
+
+Michael S. Moniz posed the question. Neon read an early draft. Claude supplied the four-job construction, raised the fixed-size questions, conjectured the exact small-pool bound and contributed the seven-job family, the tighter counting observation and independent checks. ChatGPT assisted with the growing construction, proofs, formalization, tests and drafting. Claude reviewed both notes and the integrated manuscript.
+
+Original preprint 1.0    /    https://doi.org/10.5281/zenodo.25508179
+
+References
+
+[1]  E. W. Dijkstra. The mathematics behind the Banker's Algorithm. Selected Writings on Computing, 1982, pp. 308-312. https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD623.html
+
+[2]  E. H. Kaplan and A. Amir. A fast feasibility test for relocation problems. Eur. J. Oper. Res. 35(2), 201-206 (1988). https://doi.org/10.1016/0377-2217(88)90030-6
+
+[3]  B. M.-T. Lin. On Finding the Most Vital Job in Relocation Problem. J. Oper. Res. Soc. Japan 37(3), 182-187 (1994). https://orsj.org/wp-content/or-archives50/pdf/e_mag/Vol.37_03_182.pdf
+
+[4]  W. Kwon et al. Efficient Memory Management for Large Language Model Serving with PagedAttention. SOSP 2023. https://arxiv.org/abs/2309.06180
+
+[5]  vLLM. Production Metrics. KV cache usage gauge. Accessed 21 December 2026. https://docs.vllm.ai/en/stable/usage/metrics/
+
+[6]  D. Bertsimas and M. Sim. The Price of Robustness. Operations Research 52, 35-53 (2004), section 3. https://doi.org/10.1287/opre.1030.0065
+
+[7]  R. J. Gardner and P. Gritzmann. Discrete tomography: Determination of finite sets by X-rays. Trans. AMS 349, 2271-2295 (1997). https://doi.org/10.1090/S0002-9947-97-01741-8
+
+[8]  L. Hajdu and R. Tijdeman. Algebraic aspects of discrete tomography. J. Reine Angew. Math. 534, 119-128 (2001), Thm. 1. https://doi.org/10.1515/crll.2001.037
+
+[9]  E. Barcucci et al. Ambiguity results in the characterization of hv-convex polyominoes from projections. DGCI (2017), Property 2. https://doi.org/10.1007/978-3-319-66272-5_13
+
+[10]  R. Griffiths and K. Hamza. Matching marginals and sums. arXiv:1911.07209 (2019). https://arxiv.org/abs/1911.07209
+
+[11]  D. Chafaï. Random projections, marginals, and moments. Theorem 3.3 (Rényi–Heppes), p. 7. https://djalil.chafai.net/docs/projections.pdf
+
+[12]  A. Rényi. On projections of probability distributions. Acta Math. Acad. Sci. Hungar. 3, 131–142 (1952). https://doi.org/10.1007/BF02022515
+
+[13]  A. Heppes. On the determination of probability distributions of more dimensions by their projections. Acta Math. Acad. Sci. Hungar. 7, 403–410 (1956). https://doi.org/10.1007/BF02020535
